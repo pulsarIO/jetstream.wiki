@@ -2,7 +2,7 @@
 
 Now how to run this app:
  1. In Run->Run Configurations, create new Java Application instance whose main class is **com.ebay.jetstream.application.JetstreamApplication**.  
-Project: **publsiher** 
+Project: **publisher** 
 
  2. Under Arguments tab, specify management port, app name, app config version for the app as follows in Program arguments:
  ```-n <appname> -cv <configversion> –p <management port>``` for example ```-p 9999 -n publisher -cv 1.0```.
