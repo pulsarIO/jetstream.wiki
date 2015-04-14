@@ -9,7 +9,7 @@ Now use the messagecontext.xml file inside JetstremConf folder.
    * MessageService 
    * consistenthashingaffinityscheduler
 
-2. Inside bean "MessageServiceProperties", we add Transport services the Subscriber listens to. First read [Transport Services](../wiki/Transport-Serivce) to understand the framework.
+2. Inside bean "MessageServiceProperties", we add Transport services the Subscriber listens to. First read [Transport Services](../wiki/Transport-Service) to understand the framework.
 
 3. [Adding zookeeper.xml](../wiki/Adding-zookeeper.xml).
 
