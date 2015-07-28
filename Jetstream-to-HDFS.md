@@ -129,7 +129,7 @@ GenericAvroEventWriter loads the data into avro files using the generic api that
     <!-- [Optional] Content of the avro schema. One of 'schemaContent' or 'schemaLocation' should be specified. -->
     <property name="schemaContent" value="your schema content"></property>
     <!-- [Optional] Location of the avro schema file in the class path. If 'schemaContent' is specified then schemaLocation is ignored. -->
-    <property name="schemaLocation" value="your.key.class"></property>
+    <property name="schemaLocation" value="your.schema.location"></property>
     <!-- [Optional] Codec that used to create the avro writer. Default is deflate -->
     <property name="codec" value="deflate"></property>
     <!-- [Optional] Only used when the codec is deflate. -->
@@ -149,7 +149,7 @@ SpecificAvroEventWriter loads the data into avro files using the specific api th
     <!-- [Optional] Content of the avro schema.-->
     <property name="schemaContent" value="your schema content"></property>
     <!-- [Optional] Location of the avro schema file in the class path. If 'schemaContent' is specified then schemaLocation is ignored. -->
-    <property name="schemaLocation" value="your.key.class"></property>
+    <property name="schemaLocation" value="your.schema.location"></property>
     <!-- [Optional] Codec that used to create the avro writer. Default is deflate -->
     <property name="codec" value="deflate"></property>
     <!-- [Optional] Only used when the codec is deflate. -->
