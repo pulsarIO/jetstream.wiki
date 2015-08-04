@@ -5,3 +5,4 @@
 * [**Pulsar Real Time Analytics**](https://github.com/pulsarIO/realtime-analytics/wiki)
 * [**Pulsar Home**](http://gopulsar.io)
 * [**How to contribute**](../../realtime-analytics/wiki/How-to-contribute)
+* [**What's New**](../blob/master/CHANGELOG.md)
