@@ -51,7 +51,8 @@ Avro will use a generic avro map schema to serialize the events. Here is the sch
 
 As the generic avro map can not support nested map, for nested map, it will use the json to serialize to string, and deserialize will not deserialize the json string to nested map.
 
-* For both Json and Avro serializer, jetstream only used the message key for kafka partition, if the keyName available, the type of the value for the key must be byte[] or String. And when using built jetstream inbound channel, it does not decode the key as the key's data is already in the JetstreamEvent.
+* For both Json and Avro serializer, jetstream only used the message key for kafka partition, if the keyName available, the type of the value for the key must be byte[] or String. And when using built jetstream inbound channel, it does not decode the key as the key's data is already in the JetstreamEvent. The keyName can be null, then it means the data will be round robin to kafka partition by using a random key.
+
 
 
 ## Specify a Kafka Producer Config bean.
