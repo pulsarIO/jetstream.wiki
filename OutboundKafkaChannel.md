@@ -1,4 +1,4 @@
-The Outbound Kafka Channel is a specialized Jetstream Outbound Channel implementation that enables event streams to be published to Kafka brokers on Kafka Topics. This channel serializes the Jetstream Event into its JSON form and publishes the JSON form of JetstreamEvent to Kafka brokers. Jetstream Framework provides a JSON serializer which should be used with this Channel. This channel points to one of the Kafka broker nodes.
+The Outbound Kafka Channel is a specialized Jetstream Outbound Channel implementation that enables event streams to be published to Kafka brokers on Kafka Topics. This channel serializes the Jetstream Event into its JSON/Avro form and publishes the JSON/Avro form of JetstreamEvent to Kafka brokers. Jetstream Framework provides a JSON serializer and a Avro serializer which should be used with this Channel. This channel points to one of the Kafka broker nodes.
 
 There is no software development required to use this channel. All that is needed is to provide the bean specification for the channel and its supporting beans.
 
@@ -22,7 +22,11 @@ This is where you specify a list of Kafka topics that this channel wishes to pub
 
 ## Specify a serializer bean. 
 
-This bean specifies the serializer class to be used by Kafka for serializing messages received from kafka broker. Jetstream framework provides you a JSON serializer that serializes JSON messages to java.util.Map and vice versa. Remember all messages flowing in to Jetstream must be serialized to JetstreamEvent.
+This bean specifies the serializer class to be used by Kafka for serializing messages received from kafka broker. 
+
+### JSON Serializer
+
+Jetstream framework provides you a JSON serializer that serializes JSON messages to java.util.Map and vice versa. Remember all messages flowing in to Jetstream must be serialized to JetstreamEvent.
 
 ```xml
  <bean id="jsonEventSerializer"
@@ -30,6 +34,24 @@ This bean specifies the serializer class to be used by Kafka for serializing mes
  </bean>
 ```
 
+### Avro Serializer
+
+Avro will use a generic avro map schema to serialize the events. Here is the schema:
+
+```
+{"namespace": "jetstream", "name": "event","type": "record","fields": [ {"name": "attr", "type": {"type": "map", "values" : ["null","boolean","int","long","float","double","bytes","string", {"type": "array", "items": ["boolean","int","long","float","double","string"]}]}}]}
+```
+
+```xml
+   <bean id="avroEventSerializer"
+        class="com.ebay.jetstream.event.channel.kafka.support.AvroMessageSerializer">
+        <property name="keyName" value="signatureAffinityKey" />
+    </bean>
+```
+
+As the generic avro map can not support nested map, for nested map, it will use the json to serialize to string, and deserialize will not deserialize the json string to nested map.
+
+* For both Json and Avro serializer, jetstream only used the message key for kafka partition, if the keyName available, the type of the value for the key must be byte[] or String. And when using built jetstream inbound channel, it does not decode the key as the key's data is already in the JetstreamEvent.
 ## Specify a Kafka Producer Config bean.
 
  This bean contains all the properties required by the Kafka producer library.
